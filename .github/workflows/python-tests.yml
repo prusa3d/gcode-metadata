@@ -8,7 +8,8 @@ on: [push]
 jobs:
   build:
 
-    runs-on: ubuntu-latest
+    # Pinned: newer Ubuntu images have no Python 3.9 build for setup-python.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
