@@ -1,13 +1,14 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "py-gcode-metadata"
-version = "0.2.1"
+dynamic = ["version"]
 description = "Python library for extraction of metadata from g-code files"
 readme = {file = "README.md", content-type="text/markdown"}
-license = {text = "LGPLv2+"}
+license = "LGPL-2.1-or-later"
+license-files = ["LICENSE"]
 
 authors = [
     {name = "Prusa Connect Developers", email = "link@prusa3d.cz"},
@@ -25,7 +26,6 @@ classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "Natural Language :: English",
-    "License :: OSI Approved :: GNU Lesser General Public License v2 or later (LGPLv2+)",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3 :: Only",
     "Topic :: Software Development :: Libraries :: Python Modules",
@@ -37,6 +37,9 @@ classifiers = [
 
 [tool.setuptools]
 packages = ["gcode_metadata"]
+
+[tool.setuptools.dynamic]
+version = {attr = "gcode_metadata.__version__"}
 
 [tool.setuptools.package-data]
 "gcode_metadata" = ["py.typed"]
